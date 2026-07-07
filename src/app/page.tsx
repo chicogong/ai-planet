@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Search, ShieldAlert, Sparkles, BookOpen, CheckCircle, Home } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { DetectiveLens } from "@/components/DetectiveLens";
+import { PrivacyBubble } from "@/components/PrivacyBubble";
 
 export default function AiPlanetHome() {
   const [activeTab, setActiveTab] = useState("detective");
@@ -93,7 +94,13 @@ export default function AiPlanetHome() {
                 </div>
               )}
               
-              {activeTab !== "detective" && (
+              {activeTab === "privacy" && (
+                <div className="h-full flex flex-col items-center justify-center w-full">
+                  <PrivacyBubble />
+                </div>
+              )}
+              
+              {activeTab !== "detective" && activeTab !== "privacy" && (
                 <div className="h-full flex flex-col items-center justify-center text-slate-400">
                   <div className="w-20 h-20 bg-slate-50 rounded-2xl flex items-center justify-center mb-4 border border-slate-100">
                     <CheckCircle size={32} className="opacity-50" />
