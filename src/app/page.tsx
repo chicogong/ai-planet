@@ -5,6 +5,8 @@ import { Search, ShieldAlert, Sparkles, BookOpen, CheckCircle, Home } from "luci
 import { motion, AnimatePresence } from "framer-motion";
 import { DetectiveLens } from "@/components/DetectiveLens";
 import { PrivacyBubble } from "@/components/PrivacyBubble";
+import { PromptBuilder } from "@/components/PromptBuilder";
+import { FamilyPledge } from "@/components/FamilyPledge";
 
 export default function AiPlanetHome() {
   const [activeTab, setActiveTab] = useState("detective");
@@ -100,12 +102,15 @@ export default function AiPlanetHome() {
                 </div>
               )}
               
-              {activeTab !== "detective" && activeTab !== "privacy" && (
-                <div className="h-full flex flex-col items-center justify-center text-slate-400">
-                  <div className="w-20 h-20 bg-slate-50 rounded-2xl flex items-center justify-center mb-4 border border-slate-100">
-                    <CheckCircle size={32} className="opacity-50" />
-                  </div>
-                  <p className="font-bold">该模块开发中...</p>
+              {activeTab === "prompt" && (
+                <div className="h-full flex flex-col items-center justify-center w-full">
+                  <PromptBuilder />
+                </div>
+              )}
+              
+              {activeTab === "rules" && (
+                <div className="h-full w-full py-8">
+                  <FamilyPledge />
                 </div>
               )}
             </motion.div>
