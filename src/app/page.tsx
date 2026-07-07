@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Search, ShieldAlert, Sparkles, BookOpen, CheckCircle, Home } from "lucide-react";
+import { Search, ShieldAlert, Sparkles, BookOpen, Home } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { DetectiveLens } from "@/components/DetectiveLens";
 import { PrivacyBubble } from "@/components/PrivacyBubble";
@@ -14,37 +14,37 @@ export default function AiPlanetHome() {
   return (
     <main className="min-h-screen w-full bg-slate-50 flex flex-col font-sans">
       {/* Top Navbar */}
-      <header className="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 shadow-sm relative z-20">
+      <header className="min-h-16 bg-white border-b border-slate-200 flex flex-col gap-4 px-4 py-4 shadow-sm relative z-20 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-3">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 text-white flex items-center justify-center shadow-md">
             <ShieldAlert size={22} />
           </div>
-          <h1 className="font-black text-slate-800 text-xl tracking-tight">AI Planet <span className="text-slate-400 font-medium text-sm ml-2">AI 素养安全星球</span></h1>
+          <h1 className="font-black text-slate-800 text-lg tracking-tight sm:text-xl">AI Planet <span className="block text-slate-400 font-medium text-xs sm:ml-2 sm:inline sm:text-sm">AI 素养安全星球</span></h1>
         </div>
         <div className="flex items-center gap-6">
-          <a href="https://aimake.cc" className="text-slate-500 hover:text-indigo-600 transition-colors flex items-center gap-2 text-sm font-bold bg-slate-100 px-4 py-2 rounded-full">
+          <a href="https://aimake.cc" className="text-slate-500 hover:text-indigo-600 transition-colors flex items-center justify-center gap-2 text-sm font-bold bg-slate-100 px-4 py-2 rounded-full w-full sm:w-auto">
             <Home size={16} /> 返回宇宙大厅
           </a>
         </div>
       </header>
 
       {/* Hero Section */}
-      <div className="bg-white border-b border-slate-200 pb-12 pt-16 px-8 text-center relative overflow-hidden">
+      <div className="bg-white border-b border-slate-200 pb-12 pt-12 px-4 text-center relative overflow-hidden sm:px-8 sm:pt-16">
         <div className="absolute top-0 inset-x-0 h-40 bg-gradient-to-b from-indigo-50/50 to-transparent"></div>
-        <h2 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight relative z-10">
+        <h2 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight relative z-10">
           欢迎来到 <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">AI 素养安全沙盒</span>
         </h2>
-        <p className="mt-4 text-lg text-slate-500 font-medium max-w-2xl mx-auto relative z-10">
+        <p className="mt-4 text-base text-slate-500 font-medium max-w-2xl mx-auto relative z-10 sm:text-lg">
           在这里，没有不可控的风险。只有 100% 安全的沉浸式剧情任务，带你掌握驾驭 AI 的真正力量。
         </p>
       </div>
 
       {/* Main Content Area */}
-      <div className="flex-1 max-w-6xl mx-auto w-full p-8 flex flex-col gap-8 -mt-6 relative z-10">
+      <div className="flex-1 max-w-6xl mx-auto w-full p-4 flex flex-col gap-6 -mt-6 relative z-10 sm:p-8 sm:gap-8">
         
         {/* Module Navigation Tabs */}
         <div className="flex justify-center">
-          <div className="bg-white p-2 rounded-2xl shadow-sm border border-slate-200 inline-flex gap-2">
+          <div className="bg-white p-2 rounded-2xl shadow-sm border border-slate-200 grid grid-cols-2 gap-2 w-full sm:inline-grid sm:w-auto lg:flex">
             {[
               { id: "detective", name: "AI 侦探局", icon: Search, color: "text-blue-500", bg: "bg-blue-50" },
               { id: "privacy", name: "数据护卫队", icon: ShieldAlert, color: "text-rose-500", bg: "bg-rose-50" },
@@ -57,14 +57,14 @@ export default function AiPlanetHome() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center gap-3 px-6 py-4 rounded-xl font-bold transition-all ${
+                    className={`flex items-center justify-center gap-2 px-3 py-3 rounded-xl font-bold transition-all sm:gap-3 sm:px-6 sm:py-4 ${
                     isActive ? "bg-slate-900 text-white shadow-md" : "text-slate-500 hover:bg-slate-50"
                   }`}
                 >
                   <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${isActive ? 'bg-white/20' : tab.bg} ${isActive ? 'text-white' : tab.color}`}>
                     <Icon size={16} />
                   </div>
-                  {tab.name}
+                  <span className="text-sm sm:text-base">{tab.name}</span>
                 </button>
               );
             })}
@@ -72,7 +72,7 @@ export default function AiPlanetHome() {
         </div>
 
         {/* Tab Content Rendering */}
-        <div className="flex-1 bg-white rounded-3xl shadow-sm border border-slate-200 p-12 min-h-[500px] flex items-center justify-center relative overflow-hidden">
+        <div className="flex-1 bg-white rounded-3xl shadow-sm border border-slate-200 p-4 min-h-[500px] flex items-center justify-center relative overflow-hidden sm:p-8 lg:p-12">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTab}
