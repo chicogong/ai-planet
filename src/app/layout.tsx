@@ -18,6 +18,8 @@ export const metadata: Metadata = {
     "AI Planet is a safe AI literacy sandbox for learning fact-checking, privacy protection, prompt clarity, and responsible AI rules.",
 };
 
+import { AimakeOrbit } from "@/components/AimakeOrbit";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -28,7 +30,10 @@ export default function RootLayout({
       lang="zh-CN"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <AimakeOrbit />
+      </body>
     </html>
   );
 }

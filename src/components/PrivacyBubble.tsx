@@ -154,7 +154,7 @@ export function PrivacyBubble() {
       <div className="flex-1 relative mt-16 border-2 border-dashed border-slate-200 rounded-xl bg-white/50 overflow-hidden cursor-crosshair">
         
         {!isPlaying && !gameOver && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center bg-white/80 backdrop-blur-sm z-30">
+          <div className="absolute inset-0 flex flex-col items-center justify-center bg-white/80  z-30">
             <Shield size={64} className="text-indigo-400 mb-4" />
             <h3 className="text-2xl font-black text-slate-800 mb-2">拦截隐私大作战</h3>
             <p className="text-slate-500 font-medium mb-6 text-center max-w-sm">
@@ -170,7 +170,7 @@ export function PrivacyBubble() {
         )}
 
         {gameOver && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center bg-white/90 backdrop-blur-sm z-30">
+          <div className="absolute inset-0 flex flex-col items-center justify-center bg-white/90  z-30">
             <div className={`w-20 h-20 rounded-full flex items-center justify-center mb-4 ${misses === 0 ? 'bg-emerald-100 text-emerald-600' : 'bg-rose-100 text-rose-600'}`}>
               {misses === 0 ? <Check size={40} /> : <X size={40} />}
             </div>
@@ -201,11 +201,7 @@ export function PrivacyBubble() {
                 animate={{ scale: 1 }}
                 exit={{ scale: 0, opacity: 0 }}
                 onClick={() => popBubble(bubble.id, bubble.isPrivate)}
-                className={`absolute px-4 py-3 rounded-2xl shadow-md border-2 text-sm font-bold flex items-center gap-2 cursor-pointer transition-colors ${
-                  bubble.isPrivate 
-                    ? "bg-rose-50 border-rose-200 text-rose-700 hover:bg-rose-100" 
-                    : "bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100"
-                }`}
+                className={`absolute px-4 py-3 rounded-2xl shadow-md border-2 text-sm font-bold flex items-center gap-2 cursor-pointer transition-colors bg-white border-indigo-200 text-slate-700 hover:bg-indigo-50`}
                 style={{
                   left: `${bubble.x}%`,
                   top: `${bubble.y}%`,
