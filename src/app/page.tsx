@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { Search, ShieldAlert, Sparkles, BookOpen, Home } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { DetectiveLens } from "@/components/DetectiveLens";
@@ -17,12 +18,12 @@ export default function AiPlanetHome() {
     <main className="min-h-screen w-full bg-slate-50 flex flex-col font-sans">
       {/* Top Navbar */}
       <header className="min-h-16 bg-white border-b border-slate-200 flex flex-col gap-4 px-4 py-4 shadow-sm relative z-20 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-3">
-        <a href="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+        <Link href="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 text-white flex items-center justify-center shadow-md">
             <ShieldAlert size={22} />
           </div>
           <h1 className="font-black text-slate-800 text-lg tracking-tight sm:text-xl">AI Planet <span className="block text-slate-400 font-medium text-xs sm:ml-2 sm:inline sm:text-sm">AI 素养安全星球</span></h1>
-        </a>
+        </Link>
         <div className="flex items-center gap-4 sm:gap-6">
           <BackpackWidget />
           <a href="https://aimake.cc" className="text-slate-500 hover:text-indigo-600 transition-colors flex items-center justify-center gap-2 text-sm font-bold bg-slate-100 px-4 py-2 rounded-full w-full sm:w-auto">
