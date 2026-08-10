@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Search, ShieldAlert, Sparkles, BookOpen, Home } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -18,15 +19,13 @@ export default function AiPlanetHome() {
     <main className="min-h-screen w-full bg-slate-50 flex flex-col font-sans">
       {/* Top Navbar */}
       <header className="min-h-16 bg-white border-b border-slate-200 flex flex-col gap-4 px-4 py-4 shadow-sm relative z-20 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-3">
-        <Link href="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 text-white flex items-center justify-center shadow-md">
-            <ShieldAlert size={22} />
-          </div>
-          <h1 className="font-black text-slate-800 text-lg tracking-tight sm:text-xl">AI Planet <span className="block text-slate-400 font-medium text-xs sm:ml-2 sm:inline sm:text-sm">AI 素养安全星球</span></h1>
+        <Link href="/" aria-label="AI Planet 首页" className="flex min-h-11 items-center gap-3 rounded-xl transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-indigo-500">
+          <Image src="/brand/aimake-symbol.png" alt="" width={40} height={40} className="h-10 w-10 shrink-0 object-contain" priority />
+          <h1 className="font-black text-slate-800 text-lg tracking-tight sm:text-xl">AI Planet <span className="block text-slate-400 font-medium text-[10px] sm:text-xs">AI 素养安全沙盒 · Aimake</span></h1>
         </Link>
         <div className="flex items-center gap-4 sm:gap-6">
           <BackpackWidget />
-          <a href="https://aimake.cc" className="text-slate-500 hover:text-indigo-600 transition-colors flex items-center justify-center gap-2 text-sm font-bold bg-slate-100 px-4 py-2 rounded-full w-full sm:w-auto">
+          <a href="https://aimake.cc" className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-slate-100 px-4 py-2 text-sm font-bold text-slate-500 transition-colors hover:text-indigo-600 focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 sm:w-auto">
             <Home size={16} /> 返回宇宙大厅
           </a>
         </div>
@@ -48,7 +47,7 @@ export default function AiPlanetHome() {
         
         {/* Module Navigation Tabs */}
         <div className="flex justify-center">
-          <div className="bg-white p-2 rounded-2xl shadow-sm border border-slate-200 grid grid-cols-2 gap-2 w-full sm:inline-grid sm:w-auto lg:flex">
+          <div role="tablist" aria-label="AI 素养任务" className="grid w-full grid-cols-2 gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm sm:inline-grid sm:w-auto lg:flex">
             {[
               { id: "detective", name: "AI 侦探局", icon: Search, color: "text-blue-500", bg: "bg-blue-50" },
               { id: "privacy", name: "数据护卫队", icon: ShieldAlert, color: "text-rose-500", bg: "bg-rose-50" },
@@ -60,8 +59,11 @@ export default function AiPlanetHome() {
               return (
                 <button
                   key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
                   onClick={() => setActiveTab(tab.id)}
-                    className={`flex items-center justify-center gap-2 px-3 py-3 rounded-xl font-bold transition-all sm:gap-3 sm:px-6 sm:py-4 ${
+                    className={`flex items-center justify-center gap-2 rounded-xl px-3 py-3 font-bold transition-[color,background-color,box-shadow] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 sm:gap-3 sm:px-6 sm:py-4 ${
                     isActive ? "bg-slate-900 text-white shadow-md" : "text-slate-500 hover:bg-slate-50"
                   }`}
                 >
