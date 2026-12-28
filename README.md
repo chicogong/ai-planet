@@ -37,5 +37,5 @@ npm run dev
 
 ---
 <div align="center">
-  <em>© 2026 Aimake Labs. Built with AI & Love.</em>
+  <em>© 2027 Aimake Labs. Built with AI & Love.</em>
 </div>
